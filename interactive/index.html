@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作伙做學檔｜課程學習成果呈現建議・互動版</title>
+<meta name="claude:search" content="An interactive Traditional Chinese guide to presenting high school course learning portfolios (課程學習成果), based on a university deliberation handbook. Readers move through chapter tabs, tap cards, open sample student work pages in a viewer, draft a summary with a 5W1H helper and tick an upload checklist. Mint, teal and yellow handbook-style layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#eef4f1; --cream:#fbfaf6; --mint:#d7ebe4; --mint2:#bfdcd2; --teal:#4f9a8f; --teal-d:#2e6b63;
+  --sky:#e2e9ef; --slate:#5d7c99; --slate-d:#3f5b75; --yellow:#f6d77b; --yellow2:#fbedc0;
+  --ink:#2f3a39; --muted:#66736f; --line:#c9ddd6; --coral:#e8917a; --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit}
+input,textarea{font-family:inherit;font-size:16px}
+.serif{font-family:"Noto Serif TC",serif}
+
+/* 頂部 */
+.top{position:sticky;top:0;z-index:40;background:rgba(251,250,246,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e2ebe7}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--teal-d);white-space:nowrap;cursor:pointer}
+.brand .logo{background:var(--yellow);color:var(--ink);border-radius:8px;padding:2px 8px;font-size:13px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:6px 13px;border-radius:999px;font-weight:700;font-size:14px;background:#edf3f0;color:var(--teal-d);transition:.2s}
+.tab:hover{background:var(--mint)}
+.tab.on{background:var(--teal-d);color:#fff}
+.tab.blue{color:var(--slate-d);background:#eaf0f4}
+.tab.blue.on{background:var(--slate-d);color:#fff}
+.counter{font-weight:900;font-size:14px;background:#edf3f0;border-radius:10px;padding:5px 12px;white-space:nowrap}
+.bar{height:4px;background:#e2ebe7}.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+
+main{max-width:1240px;margin:0 auto;padding:20px 16px 110px}
+.page{animation:fade .35s ease}
+.page.still{animation:none}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 章節標頭（仿手冊） */
+.chap{border-radius:var(--r);padding:22px 26px;margin-bottom:18px;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--mint2),#e5f1ec)}
+.chap.blue{background:linear-gradient(120deg,#c9d7e3,#e6edf3)}
+.chap .no{display:inline-block;border:2px solid var(--teal-d);color:var(--teal-d);border-radius:999px;padding:0 14px;font-weight:900;font-size:15px;background:rgba(255,255,255,.6)}
+.chap.blue .no{border-color:var(--slate-d);color:var(--slate-d)}
+.chap h2{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3.2vw,36px);margin-top:6px;line-height:1.3}
+.chap p{color:var(--muted);margin-top:6px;max-width:820px}
+.chap .src{position:absolute;right:20px;top:18px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.7);border-radius:8px;padding:2px 10px}
+h3.sec{font-family:"Noto Serif TC",serif;font-size:22px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h3.sec::before{content:"";width:8px;height:22px;border-radius:4px;background:var(--teal)}
+.blue-sec h3.sec::before{background:var(--slate)}
+
+/* 共用卡片 */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--cream);border:1.5px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.card h4{font-size:18px;font-weight:900;margin-bottom:4px}
+.card p{color:#45524f}
+.pill{display:inline-block;background:var(--teal-d);color:#fff;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700}
+.pill.y{background:var(--yellow);color:var(--ink)}
+.pill.c{background:var(--coral)}
+.tip{background:var(--yellow2);border-radius:14px;padding:12px 16px;margin-top:14px;font-weight:500}
+.tip b{color:#8a5a00}
+.note{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--teal-d);color:#fff;font-weight:700;padding:8px 16px;border-radius:12px;text-decoration:none;font-size:15px;transition:.2s}
+.btn:hover{background:#245650;transform:translateY(-1px)}
+.btn.light{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.slate{background:var(--slate-d)}
+
+/* 範例按鈕列 */
+.exs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ex{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:7px 12px;font-weight:700;font-size:14px;text-align:left;transition:.2s}
+.ex:hover{border-color:var(--teal);background:var(--mint);transform:translateY(-1px)}
+.ex .pg{font-size:12px;color:var(--muted);font-weight:500}
+.ex::before{content:"📄";}
+
+/* 封面 */
+.cover{display:grid;grid-template-columns:1.1fr 1fr;border-radius:26px;overflow:hidden;min-height:380px;box-shadow:0 10px 30px rgba(46,107,99,.12)}
+.cover .l{background:var(--yellow);padding:36px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.cover .l .ed{position:absolute;right:20px;top:20px;background:var(--teal-d);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:13px}
+.cover h1{font-family:"Noto Serif TC",serif;font-size:clamp(36px,5.6vw,64px);line-height:1.15}
+.cover .sub{font-size:clamp(18px,2.4vw,26px);font-weight:900;background:#fff;display:inline-block;padding:4px 14px;border-radius:8px;margin-top:12px;border:2px solid var(--ink);align-self:flex-start}
+.cover .by{margin-top:18px;font-size:14px;color:#5b4a1d}
+.cover .r{background:var(--teal);color:#fff;padding:30px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.cover .r h3{font-family:"Noto Serif TC",serif;font-size:24px}
+.cover .r li{list-style:none;display:flex;gap:10px;align-items:flex-start}
+.cover .r li b{background:rgba(255,255,255,.2);border-radius:8px;padding:0 8px;white-space:nowrap}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.chapters button{background:var(--cream);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:left;transition:.2s}
+.chapters button:hover{border-color:var(--teal);transform:translateY(-2px)}
+.chapters .n{font-weight:900;color:var(--teal-d);font-size:13px}
+.chapters .t{font-weight:900;font-size:16px;margin-top:2px}
+.chapters .d{font-size:13px;color:var(--muted)}
+.chapters button.b .n{color:var(--slate-d)}
+
+/* 三重二不 */
+.rule{border-radius:var(--r);padding:18px;position:relative;cursor:pointer;transition:.25s;min-height:170px;display:flex;flex-direction:column}
+.rule.zhong{background:var(--mint)}
+.rule.bu{background:var(--sky)}
+.rule .k{font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;color:var(--teal-d);line-height:1}
+.rule.bu .k{color:var(--slate-d)}
+.rule h4{font-size:17px;font-weight:900;margin:8px 0 4px}
+.rule .more{display:none;font-size:14px;color:#3d4b48;margin-top:6px}
+.rule.open .more{display:block}
+.rule .pct{margin-top:auto;font-size:13px;font-weight:700;color:var(--muted)}
+.rule .pct i{display:block;height:6px;border-radius:4px;background:rgba(0,0,0,.08);margin-top:4px;overflow:hidden}
+.rule .pct i::after{content:"";display:block;height:100%;width:var(--w);background:var(--teal)}
+.rule.bu .pct i::after{background:var(--slate)}
+.stat{display:flex;align-items:baseline;gap:8px}
+.stat b{font-size:40px;font-weight:900;color:var(--teal-d);line-height:1}
+
+/* 六大指引 */
+.guide{background:var(--cream);border:2px solid var(--line);border-radius:var(--r);padding:18px;text-align:left;transition:.2s;display:flex;flex-direction:column;gap:6px}
+.guide:hover{border-color:var(--teal)}
+.guide.on{border-color:var(--teal-d);background:var(--mint);box-shadow:0 8px 20px rgba(46,107,99,.15)}
+.guide .num{width:38px;height:38px;border-radius:50%;background:var(--teal-d);color:#fff;font-weight:900;display:grid;place-items:center}
+.guide h4{font-size:18px;font-weight:900}
+.guide p{font-size:14px;color:var(--muted)}
+.gdetail{margin-top:14px;background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:20px}
+.gdetail h4{font-family:"Noto Serif TC",serif;font-size:22px;color:var(--teal-d)}
+.gdetail ul{margin:8px 0 0 20px}
+
+/* 理想架構 */
+.struct{display:grid;grid-template-columns:320px 1fr;gap:18px}
+.doc{background:#fff;border-radius:16px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px}
+.blk{border-radius:10px;padding:10px 14px;font-weight:900;text-align:left;border:2px solid transparent;transition:.2s}
+.blk small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.blk.on{border-color:var(--ink);transform:scale(1.02)}
+.b1{background:var(--yellow)}.b2{background:var(--mint)}.b3{background:#cfe4f1}.b4{background:#eef0e8;min-height:120px}.b5{background:#f7d9cf}
+.place{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.place button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.place button.on{background:var(--teal-d);color:#fff;border-color:var(--teal-d)}
+
+/* 分段切換 */
+.seg{display:flex;gap:6px;background:#e3eeea;border-radius:14px;padding:5px;width:max-content;max-width:100%;overflow-x:auto}
+.seg button{padding:8px 16px;border-radius:10px;font-weight:700;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--teal-d);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.seg.blue{background:#e3e9ef}.seg.blue button.on{color:var(--slate-d)}
+.panel{background:var(--cream);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;margin-top:12px}
+.panel h4{font-family:"Noto Serif TC",serif;font-size:22px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.miss{background:#fdeee9;border-radius:14px;padding:14px}
+.fix{background:#e6f3ee;border-radius:14px;padding:14px}
+.miss h5,.fix h5{font-size:15px;margin-bottom:6px}
+.miss ul,.fix ul{margin-left:18px}
+
+/* 摘要小幫手 */
+.helper{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.field label{font-weight:700;font-size:14px;color:var(--teal-d)}
+.field label small{color:var(--muted);font-weight:500}
+.field input,.field textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;width:100%;min-width:0}
+.field textarea{min-height:64px;resize:vertical}
+.preview{background:#fff;border:2px dashed var(--teal);border-radius:16px;padding:18px;position:sticky;top:80px;align-self:start}
+.preview .out{white-space:pre-wrap;min-height:120px}
+.count{font-weight:900}
+.count.over{color:#c0392b}
+
+/* QA */
+.qa{background:var(--cream);border:1.5px solid #cfdae3;border-radius:16px;margin-bottom:10px;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:900;display:flex;gap:10px;align-items:flex-start}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"Q";background:var(--slate-d);color:#fff;border-radius:8px;padding:0 8px;font-size:14px}
+.qa[open] summary{background:#e7eef4}
+.qa .a{padding:12px 18px 16px}
+.qa .a ul{margin-left:18px}
+
+/* 檢核 */
+.checks{display:flex;flex-direction:column;gap:8px}
+.ck{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;user-select:none;transition:.15s}
+.ck .bx{width:24px;height:24px;border-radius:7px;border:2px solid var(--teal);flex-shrink:0;display:grid;place-items:center;color:#fff;font-weight:900;margin-top:2px}
+.ck.on{background:var(--mint);border-color:var(--teal)}
+.ck.on .bx{background:var(--teal)}
+.ck small{display:block;color:var(--muted)}
+.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),#dfe9e5 0);margin:0 auto}
+.ring div{width:100px;height:100px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-weight:900;font-size:26px;color:var(--teal-d)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps3 .card{border-color:#cfdae3}
+.steps3 .card .pill{background:var(--slate-d)}
+
+/* 燈箱 */
+.lb{position:fixed;inset:0;background:rgba(20,30,28,.95);z-index:90;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb-top{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
+.lb-top .t{font-weight:900;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-top button,.lb-top a{background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;text-decoration:none;font-size:14px;white-space:nowrap}
+.lb-body{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 10px 10px}
+.lb-body img{max-width:min(860px,100%);height:auto;border-radius:8px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4);cursor:zoom-in}
+.lb-body img.zoom{max-width:none;width:1400px;cursor:zoom-out}
+.lb-cap{color:#dfe9e5;text-align:center;padding:0 16px 12px;font-size:14px}
+
+/* 底部 */
+.fab{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:8px}
+.fab button{width:46px;height:46px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);font-size:20px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.fab button:disabled{opacity:.35}
+footer{max-width:1240px;margin:30px auto 0;padding:16px;font-size:13px;color:var(--muted);border-top:1px solid #d9e5e0}
+footer a{color:var(--teal-d);font-weight:700}
+
+@media (max-width:900px){
+  .g2,.g3,.g5,.two,.helper,.struct,.steps3{grid-template-columns:1fr}
+  .chapters{grid-template-columns:1fr 1fr}
+  .cover{grid-template-columns:1fr}
+  .cover .l{padding:26px}
+  .brand .txt{display:none}
+  .chap .src{position:static;display:inline-block;margin-top:8px}
+  .preview{position:static}
+  .grid.g3.sixg{grid-template-columns:1fr 1fr}
+  .guide{padding:12px}.guide .num{width:30px;height:30px;font-size:14px}.guide h4{font-size:16px}.guide p{font-size:13px}
+  .lb-top{flex-wrap:wrap}.lb-top .t{order:-1;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand" data-go="0"><span class="logo">作伙</span><span class="txt">做學檔・互動版</span></div>
+    <nav class="tabs" id="tabs"></nav>
+    <span class="counter" id="counter"></span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  資料來源：國立臺灣大學社會學系「作伙學」學習歷程檔案審議計畫《作伙做學檔—課程學習成果呈現建議》（第二版）。頁面內的範例作品截圖取自該手冊，僅供課堂教學使用，著作權屬原作者與作伙學團隊。
+  ｜<a href="https://www.108epo.com/" target="_blank" rel="noopener">作伙學官方網站 ↗</a>
+  ｜鳳新高中英文科李姬慧老師 X AI 彙整製作
+</footer>
+
+<div class="fab"><button id="prev" aria-label="上一頁">←</button><button id="next" aria-label="下一頁">→</button></div>
+
+<div class="lb" id="lb">
+  <div class="lb-top">
+    <button id="lbPrev">‹ 上一份</button>
+    <div class="t" id="lbTitle"></div>
+    <a id="lbOpen" href="#" target="_blank" rel="noopener">開新分頁 ↗</a>
+    <button id="lbNext">下一份 ›</button>
+    <button id="lbClose">✕ 關閉</button>
+  </div>
+  <div class="lb-body" id="lbBody"><img id="lbImg" alt=""></div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+/* ================= 範例作品（pdf 頁碼 → ex/pXXX.jpg；手冊頁碼 = pdf 頁碼 − 1） ================= */
+const EX = {
+ /* 學習過程 */
+ prep1:[20,"用心智圖把關心的問題聚焦成探究主題（少子化的國家差異）"],
+ run1:[23,"實驗失敗怎麼寫：說清楚為什麼用錯染色劑"],
+ run2:[24,"素描改用木桌增加立體感／培養渦蟲一路碰壁"],
+ post1:[25,"把小說流變整理成表格，順便檢驗自己熟不熟"],
+ post2:[26,"報告上傳前自己找出分析疏漏並修正"],
+ how1:[27,"前因後果：找不到乙烯，改用成熟香蕉"],
+ how2:[28,"比較法：三次輪站觀察種子的差異"],
+ how3:[29,"過程＋收穫：辯論中當觀察人與辯論人的不同收穫"],
+ how4:[30,"投資模擬體會資訊不對等"],
+ abil1:[31,"機器人韌體連不上：推理、應變、解決問題"],
+ abil2:[32,"列點集中：夜市探究的反思頁"],
+ abil3:[33,"融入內文：化學報告中的資料查找能力"],
+ /* 摘要與脈絡 */
+ sum1:[37,"機器人實作：摘要交代選課動機與成果"],
+ sum2:[38,"歷史課：二戰民族主義的延伸探討"],
+ sum3:[39,"自然探究：綠豆泡水時間與生長高度"],
+ sum4:[40,"社會探究：疫情期間限制醫護出境（學術型摘要）"],
+ sum5:[41,"小論文：一頁公版摘要＋作品說明"],
+ ctx1:[42,"從公民課影片出發的廢死議題報告"],
+ ctx2:[43,"寫信馬拉松：課程介紹寫在最前面"],
+ ctx3:[45,"中南美洲民族意識：前言交代問題意識"],
+ ctx4:[46,"政治場域中的女性困境：從課堂電影連到時事"],
+ /* 獨特性與真實性 */
+ uni1:[47,"直升機父母：主題對自己的意義"],
+ uni2:[48,"蛤蜊街與柔珠洗面乳：在地與生活關懷"],
+ uni3:[49,"微波爐迷思：做完報告後觀念的改變"],
+ uni4:[51,"新聞置入性行銷：寫出正反兩面的想法"],
+ uni5:[52,"公民 DJ：附上延伸閱讀與講座"],
+ uni6:[53,"DNA 萃取：自己發想不同變項再比較"],
+ tru1:[54,"區分老師給的題目與自己縮小的範圍"],
+ tru2:[55,"志怪小說：課堂學習單之外的自主閱讀"],
+ tru3:[56,"小組報告：標出自己的分工與貢獻"],
+ /* 學習單 */
+ ws1:[62,"DNA 轉譯學習單＋自己犯錯的反思"],
+ ws2:[63,"新聞學習單：從找紙本報紙延伸出的收穫"],
+ ws3:[64,"補上課程名稱與課程學習內容摘要"],
+ ws4:[65,"把手寫心得重新謄打，易讀一目了然"],
+ ws5:[66,"地理學習單旁加說明欄"],
+ ws6:[67,"多份學習單用「時事觀察」貫穿＋綜整心得"],
+ /* 課堂活動成果 */
+ act1:[69,"物理筆記：開頭說明單元與整理方法"],
+ act2:[70,"筆記旁加註記，讓教授懂你的整理邏輯"],
+ act3:[71,"生物筆記：版面與清晰度要注意"],
+ act4:[72,"一桿稱仔×孔乙己：心得開頭交代課程關聯"],
+ act5:[73,"書籍心得：列點概述＋個人分析"],
+ act6:[76,"家族史作業：族譜之外加上過程描述"],
+ act7:[77,"變異數課堂報告：用公版補上心路歷程"],
+ act8:[78,"C 語言練習：語法說明＋除錯過程"],
+ act9:[79,"生涯訪談報告：標題同時寫課程與主題"],
+ act10:[80,"學系探索心得：對夢幻學系的新認識"],
+ /* 實驗紀錄 */
+ lab1:[82,"陀螺三變因：完整數據表＋推論"],
+ lab2:[83,"複製實驗也能寫出預期外的發現"],
+ /* 實作作品 */
+ mk1:[86,"影片作業：心得寫出拍攝與剪輯的困難"],
+ mk2:[87,"影音作品的頁面呈現"],
+ mk3:[88,"美術創作：說明創作理念"],
+ mk4:[89,"機器人：比較圖形化程式與 C 語言"],
+ mk5:[90,"遊戲介紹網站：網站之外還要有文件說明"],
+ /* 專題報告 */
+ pj1:[91,"英文科人權報告：主題配合課程（全英文）"],
+ pj2:[92,"從公民課本 Q&A 延伸查資料"],
+ pj3:[93,"AI 課程：比較演算法預測紅酒品質"],
+ pj4:[95,"優格濃稠度：用表格說明動機與改良工具"],
+ pj5:[96,"優格實驗：課程時間、地點、主題一目了然"],
+ pj6:[97,"小論文：目錄＋各版差異整理成附件"],
+ pj7:[98,"小論文：問題與解決方法、從中收穫的能力"],
+ /* 綜整式 */
+ all1:[100,"糖文化：多單元都環繞同一主題"],
+ all2:[101,"公民經濟學：總心得回應各單元"],
+ /* QA */
+ qa1:[104,"收穫要具體：問卷設計不周延的反思"],
+ qa2:[105,"只放兩張縮圖，教授看不到成果"],
+ qa3:[106,"用公版 QA 引導反思"],
+ qa4:[107,"反思心得可以放哪些項目"],
+ qa5:[109,"反思穿插在各階段之中"],
+ qa6:[110,"反思放結尾，與前文呼應"],
+ qa7:[115,"篇幅控制與排版細節"],
+ qa8:[116,"影片與連結：主動說明亮點"],
+ qa9:[117,"QR Code 一定要搭配可點的網址"],
+ chk:[122,"手冊附的書審資料準備檢核表"]
+};
+const exBtns = keys => `<div class="exs">${keys.map(k=>`<button class="ex" data-ex="${k}">${EX[k][1]}<span class="pg">p.${EX[k][0]-1}</span></button>`).join("")}</div>`;
+
+/* ================= 頁面 ================= */
+const PAGES = [
+ {tab:"封面",render:pCover},
+ {tab:"一・三重二不",render:pRules},
+ {tab:"二・六大指引",render:pSix},
+ {tab:"二・理想架構",render:pStruct},
+ {tab:"三・學習過程",render:pProcess},
+ {tab:"四・摘要脈絡",render:pSummary},
+ {tab:"五・獨特真實",render:pUnique},
+ {tab:"六・六大類型",render:pTypes,blue:true},
+ {tab:"七・常見QA",render:pQA,blue:true},
+ {tab:"八・上傳檢核",render:pCheck,blue:true}
+];
+let cur=0;
+const ST = (()=>{ try{ return JSON.parse(localStorage.getItem("zhx")||"{}"); }catch(e){ return {}; } })();
+ST.ui=ST.ui||{}; ST.checks=ST.checks||[]; ST.helper=ST.helper||{};
+const save=()=>{ try{ localStorage.setItem("zhx",JSON.stringify(ST)); }catch(e){} };
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ui=(k,d)=>ST.ui[k]??d;
+
+function pCover(){return `
+<section class="cover">
+  <div class="l"><span class="ed">第二版</span>
+    <h1>作伙做學檔</h1><span class="sub">課程學習成果呈現建議</span>
+    <p class="by">臺大社會系「作伙學」團隊｜800 位高中師生家長 × 350 位大學教授的審議共識<br>互動版：點章節閱讀，點 📄 看真實的範例作品</p></div>
+  <div class="r"><h3>三分鐘看懂這本手冊</h3><ul style="display:flex;flex-direction:column;gap:10px">
+    <li><b>原則</b>教授重視「素養能力」「學習過程」「真實性」</li>
+    <li><b>架構</b>一份好作品＝標題姓名＋摘要＋作品說明＋正文＋心得反思</li>
+    <li><b>關鍵</b>不是只放成果：寫出你怎麼準備、怎麼卡關、怎麼解決、學到什麼</li>
+    <li><b>提醒</b>整理過再上傳，盡量 10 頁以內，附上資料來源</li></ul>
+    <button class="btn y" data-go="1" style="align-self:flex-start;margin-top:6px">開始閱讀 ▶</button></div>
+</section>
+<div class="chapters">
+  ${[["一","三重二不","大學怎麼審學習歷程",1],["二","六大指引＋理想架構","一份好作品長什麼樣",2],["三","學習過程與素養能力","事前・執行・事後",4],["四","摘要與脈絡","教授第一眼看什麼",5],
+     ["五","獨特性與真實性","讓教授看見「你」",6],["六","六大作品類型","學習單到小論文",7,1],["七","常見 QA","反思、篇幅、連結",8,1],["八","上傳前檢核","勾選書審三步驟",9,1]]
+     .map(c=>`<button class="${c[4]?"b":""}" data-go="${c[3]}"><div class="n">第${c[0]}章</div><div class="t">${c[1]}</div><div class="d">${c[2]}</div></button>`).join("")}
+</div>`;}
+
+function pRules(){
+  const R=[["重","重視基本素養所展現的核心能力","從課程學習成果、多元表現、學習歷程自述，看學科知識以外的能力，判斷入學後能不能順利學習。",96,"zhong"],
+           ["重","重視學生在校內的學習活動","課堂作業、報告、活動、自主學習就能展現能力，不必花大把力氣參加校外活動。",95,"zhong"],
+           ["重","重視資料真實性及學生自主準備","老師輔導或認證時不需過度介入，作品要看得出是學生自己做的。",99,"zhong"],
+           ["不","不是學系列的所有項次都要具備","學系會綜合評量多面向資料，不需要每個條件都符合。",91,"bu"],
+           ["不","不是以量取勝","重視綜整性的學習反思，而不是活動證明與得獎紀錄的累積。",99,"bu"]];
+  const op=ui("rules",[]);
+  return `
+<div class="chap"><span class="no">（一）</span><h2>學習歷程檔案的一般性審查原則</h2><p>大學端與高中端的共識：重視一般性素養能力、重視學習過程、重視資料真實性。招聯會據此在 109 年 12 月公告「三重二不」。</p><span class="src">手冊 p.6–11</span></div>
+<p class="note">👆 點卡片看說明；長條是與會教授同意的比例</p>
+<div class="grid g5" style="margin-top:8px">${R.map((r,i)=>`
+  <div class="rule ${r[4]} ${op.includes(i)?"open":""}" data-rule="${i}">
+    <div class="k">${r[0]}</div><h4>${r[1]}</h4><div class="more">${r[2]}</div>
+    <div class="pct">${r[3]}% 教授同意<i style="--w:${r[3]}%"></i></div></div>`).join("")}</div>
+<h3 class="sec">教授真的會看課程學習成果嗎？</h3>
+<div class="grid g3">
+  <div class="card"><div class="stat"><b>92%</b>教授</div><p>審查時會用課程學習成果評估學生的能力與特質</p></div>
+  <div class="card"><div class="stat"><b>95%</b>教授</div><p>同意能從作品看出學生是否具備學系重視的特質與能力</p></div>
+  <div class="card"><div class="stat"><b>73%</b>教授</div><p>最重視作品「展現學習到的核心素養能力」，其次是脈絡、摘要、具體舉例</p></div>
+</div>
+<div class="tip"><b>💡 一句話：</b>不是每份作品都要跟申請科系的學科直接相關；只要說得出作品展現了解決問題、邏輯推理、團隊合作、溝通表達等能力，就有機會被看見。</div>`;}
+
+const SIX=[
+ {t:"展現素養能力",s:"用具體事例證明你運用或學到的能力",d:["詳細記錄製作過程 → 呈現解決問題的能力","在心得寫下個人想法 → 呈現批判思考與邏輯推理","團隊合作、公民素養、溝通表達、自主學習，多數科系都重視"],go:4,ex:["abil1","abil2"]},
+ {t:"作品要有重點",s:"整理過再上傳，最短篇幅放最好的內容",d:["挑自己有興趣、有意義、最能展現能力的主題","超過 10 頁就想想怎麼精簡","多單元的作品要說明彼此的關聯"],go:8,ex:["qa7"]},
+ {t:"作品需有摘要",s:"開頭 1–2 頁讓教授快速認識作品",d:["可包含：課程進行方式、動機、學習過程、方法與收穫、心得","「學習或研究方法」和「內容概要」一定要有"],go:5,ex:["sum1","sum5"]},
+ {t:"交代作品脈絡",s:"這是什麼作品？為什麼做？",d:["寫出作品名稱、課程名稱與單元","說明作品和課程的關聯、選這個主題的動機","不要直接上傳課堂簡報"],go:5,ex:["ctx2","ctx4"]},
+ {t:"凸顯個人獨特性",s:"讓教授在一堆作品中看見「你」",d:["從自己的興趣或生活經驗發想主題","勇於提出自己的想法與詮釋","把延伸學習放進作品"],go:6,ex:["uni2","uni3"]},
+ {t:"作品需要真實性",s:"分清楚哪些是你做的",d:["標示引用資料，區分資料與自己的想法","說明哪些是老師給的、哪些是自己延伸的","團體報告寫出自己的貢獻","過程交代越完整越有說服力"],go:6,ex:["tru1","tru3"]}];
+function pSix(){
+  const k=ui("six",0), g=SIX[k];
+  return `
+<div class="chap"><span class="no">（二）</span><h2>六大指引</h2><p>綜合審議討論與教授問卷，作伙學團隊整理出製作課程學習成果的六個主要指引。點一張卡片看做法與範例。</p><span class="src">手冊 p.12–14</span></div>
+<div class="grid g3 sixg">${SIX.map((x,i)=>`<button class="guide ${i===k?"on":""}" data-six="${i}"><span class="num">${i+1}</span><h4>${x.t}</h4><p>${x.s}</p></button>`).join("")}</div>
+<div class="gdetail"><h4>${k+1}. ${g.t}</h4><ul>${g.d.map(x=>`<li>${x}</li>`).join("")}</ul>
+  ${exBtns(g.ex)}
+  <button class="btn light" data-go="${g.go}" style="margin-top:12px">看完整章節 →</button></div>`;}
+
+const BLK=[["b1","標題與姓名","作品開頭放標題、製作者姓名，並標示出自哪一堂課，讓人一眼知道主題與類型。"],
+ ["b2","摘要","簡要交代這份作品最想呈現的重點與亮點，讓教授快速認識作品。"],
+ ["b3","作品說明","說明作品的脈絡：動機、和課程的關聯。通常放在摘要之後、正文之前，也可以融合在摘要裡。"],
+ ["b4","正文","整份作品的重點，包含製作的「過程」與「成果」，兩者缺一不可，要讓教授看見學習成長與素養能力的證據。"],
+ ["b5","心得反思","寫出具體的收穫、困難與解方、對自己的影響。位置可以放前、中、後，各有優點（看右邊）。"]];
+const PLACE={front:["放在正文之前","先告訴教授你想呈現的收穫與素養能力，閱讀時不用猜。但要先交代作品脈絡，避免教授還不知道內容就先讀心得。"],
+ mid:["穿插在正文之中","適合分好幾個階段或主題的作品：每段後面補上遇到的困難與解決策略，最後再寫整體總結。"],
+ end:["放在正文之後","符合正式研究報告的邏輯，讀完動機與過程再看反思，更有共鳴；也能在反思中呼應前文。"]};
+function pStruct(){
+  const b=ui("blk",3), pl=ui("place","end");
+  return `
+<div class="chap"><span class="no">（二）</span><h2>理想的作品架構</h2><p>分析 600 多份作品後發現，不同類型的作品各自常缺某些部分。一份完整作品應有五個要素。</p><span class="src">手冊 p.15–16</span></div>
+<div class="struct">
+  <div class="doc">${BLK.map((x,i)=>`<button class="blk ${x[0]} ${i===b?"on":""}" data-blk="${i}">${x[1]}<small>點我看說明</small></button>`).join("")}</div>
+  <div>
+    <div class="panel" style="margin-top:0"><span class="pill">要素 ${b+1}</span><h4 style="margin-top:6px">${BLK[b][1]}</h4><p>${BLK[b][2]}</p>
+      ${b===1?exBtns(["sum1","sum3"]):b===2?exBtns(["ctx2","ctx3"]):b===3?exBtns(["run2","how1"]):b===0?exBtns(["ws3","act9"]):exBtns(["qa1","qa6"])}</div>
+    <div class="panel"><h4>心得反思放哪裡？</h4>
+      <div class="place">${Object.entries(PLACE).map(([k,v])=>`<button class="${k===pl?"on":""}" data-place="${k}">${v[0]}</button>`).join("")}</div>
+      <p>${PLACE[pl][1]}</p>
+      ${pl==="mid"?exBtns(["qa5"]):pl==="end"?exBtns(["qa6"]):exBtns(["qa4"])}
+      <p class="note" style="margin-top:8px">審議討論中沒有唯一正確的編排，依作品形式與內容決定即可。</p></div>
+  </div>
+</div>`;}
+
+const STAGE={
+ prep:["事前準備","活動前怎麼規劃、為什麼這樣調整，都可以寫：實驗前怎麼設計實驗組與對照組、找英文聽力 APP 怎麼挑、報告前蒐集了哪些資料、小論文的主題怎麼形成。重點是交代這些準備如何幫你回答問題或達成目標。","題目由老師設計、或偏事後統整的作品（心得評論等）比較沒有準備的材料也沒關係，挑印象最深刻的過程寫就好。",["prep1"]],
+ run:["執行過程","不論成功或失敗，對你重要的經歷都能寫：怎麼查資料、怎麼控制變因讓數據更準、田野訪談遇到的趣事。實驗失敗也不會扣分，關鍵是具體寫出在哪個階段卡住、用什麼策略解決、為什麼選替代方案。","如果是請老師或同學幫忙，也要寫出原本的做法錯在哪、得到什麼提示、自己怎麼調整。",["run1","run2"]],
+ post:["事後整理","最容易被忽略的階段。說明你怎麼「整理」學到的東西得出結論：把訪談錄音整理成表格找異同、把課程與補充資料統整成表、把隨手筆記整理成正式心得、報告上傳前怎麼修正。","不是每個細節都要放，否則會變流水帳；挑最能呈現個人特色與能力的重點。",["post1","post2"]]};
+function pProcess(){
+  const s=ui("stage","prep"), S=STAGE[s];
+  return `
+<div class="chap"><span class="no">（三）</span><h2>怎麼呈現學習過程與素養能力</h2><p>學測成績看得到學科知識，看不到你怎麼在實驗失敗時解決問題、怎麼找資料、怎麼判讀數據。每個人的學習過程都獨一無二，只放成果就看不見。</p><span class="src">手冊 p.18–32</span></div>
+<h3 class="sec">學習過程可以寫什麼？</h3>
+<div class="seg">${Object.entries(STAGE).map(([k,v],i)=>`<button class="${k===s?"on":""}" data-stage="${k}">${i+1} ${v[0]}</button>`).join("")}</div>
+<div class="panel"><h4>${S[0]}</h4><p>${S[1]}</p><div class="tip"><b>提醒：</b>${S[2]}</div>${exBtns(S[3])}</div>
+<h3 class="sec">學習過程可以怎麼寫？三個寫法</h3>
+<div class="grid g3">
+  <div class="card"><span class="pill">寫法 1</span><h4 style="margin-top:6px">前後文連貫有邏輯</h4><p>用時間軸，交代「為什麼」選 A →「因為」遇到問題 →「所以」改成 B →「最後」選定 C。</p>${exBtns(["how1"])}</div>
+  <div class="card"><span class="pill">寫法 2</span><h4 style="margin-top:6px">善用「比較」法</h4><p>比較學習前後、活動前後、實驗前後：從不會到會、失敗到成功、沒興趣到有興趣。</p>${exBtns(["how2"])}</div>
+  <div class="card"><span class="pill">寫法 3</span><h4 style="margin-top:6px">不只過程，收穫也重要</h4><p>只放過程會變流水帳。忠實記錄之外，也要寫出能力怎麼增長。</p>${exBtns(["how3","how4"])}</div>
+</div>
+<h3 class="sec">素養能力怎麼呈現？</h3>
+<div class="card"><p>教授最重視的前四名：</p><div class="chips"><span>🧩 解決問題</span><span>📚 學習態度</span><span>🔗 邏輯推理</span><span>🔍 批判思考</span></div>
+<p style="margin-top:10px">不用多，挑一兩項，<b>一定要有具體事例佐證</b>。呈現方式可以「列點集中在一頁」，也可以「融入內文」。團體報告寫分工衝突時，少抱怨，多寫在哪些議題意見分歧、用什麼策略協調、怎麼達成共識。</p>
+${exBtns(["abil1","abil2","abil3"])}</div>`;}
+
+function pSummary(){
+  const h=ST.helper; const v=k=>esc(h[k]||"");
+  return `
+<div class="chap"><span class="no">（四）</span><h2>作品摘要與脈絡該如何撰寫</h2><p>近 70% 教授重視在作品中看到脈絡說明與摘要。教授的審查時間有限，開頭就要讓他知道你做了什麼、為什麼做。</p><span class="src">手冊 p.34–45</span></div>
+<div class="grid g2">
+  <div class="card"><span class="pill">摘要</span><h4 style="margin-top:6px">簡潔、最多 1–2 頁、突顯亮點</h4><p>可放：動機、與課程的關聯、學習或研究方法、內容概要、成果簡述、困難與解方、收穫與反思。<b>「方法」和「內容概要」必不可少。</b>可以用 5W1H 整理，或搭配流程圖、心智圖。</p>${exBtns(["sum1","sum2","sum3","sum4","sum5"])}</div>
+  <div class="card"><span class="pill">脈絡</span><h4 style="margin-top:6px">動機＋和課程的關聯</h4><p>至少說清楚是哪一門課的成果，能細到哪個單元更好；說明主題怎麼從課堂發想出來、對應到哪些知識或能力。避免把課程大綱抄成流水帳。<b>小技巧：</b>想像你在口頭報告時會怎麼開場。</p>${exBtns(["ctx1","ctx2","ctx3","ctx4"])}</div>
+</div>
+<h3 class="sec">✍️ 摘要小幫手（5W1H）</h3>
+<div class="helper">
+  <div class="card">
+    <div class="field"><label>課程與單元 <small>（Who / When / Where）</small></label><input data-h="course" value="${v("course")}" placeholder="例：高二英文 Book III L8 大象保育單元"></div>
+    <div class="field"><label>動機或問題意識 <small>（Why）</small></label><textarea data-h="why" placeholder="例：看到大象表演背後的訓練方式，想知道觀光業怎麼影響動物福利">${v("why")}</textarea></div>
+    <div class="field"><label>學習或研究方法 <small>（How，必填）</small></label><textarea data-h="how" placeholder="例：閱讀三篇英文報導、整理比較表、訪談兩位曾到泰國旅遊的家人">${v("how")}</textarea></div>
+    <div class="field"><label>內容概要與成果 <small>（What，必填）</small></label><textarea data-h="what" placeholder="例：完成一份英文簡報，提出三個負責任旅遊的選擇原則">${v("what")}</textarea></div>
+    <div class="field"><label>收穫或能力 <small>（選填）</small></label><textarea data-h="gain" placeholder="例：學會判斷資料來源可信度，也練習用英文表達立場">${v("gain")}</textarea></div>
+  </div>
+  <div class="preview">
+    <span class="pill y">即時預覽</span>
+    <div class="out" id="sumOut" style="margin-top:10px"></div>
+    <p style="margin-top:12px;font-weight:700">百字簡介 <span class="note">（上傳平台限 100 字，先寫主題或單元，再寫亮點）</span></p>
+    <textarea id="hundred" data-h="hundred" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;min-height:80px" placeholder="例：英文課大象保育單元延伸，我比較三篇報導……">${v("hundred")}</textarea>
+    <p><span class="count" id="cnt">0</span> / 100 字</p>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="copySum">📋 複製摘要</button><button class="btn light" id="clearSum">清空</button></div>
+    <p class="note" style="margin-top:8px">內容只存在這台裝置，不會上傳。</p>
+  </div>
+</div>`;}
+
+function pUnique(){
+  const s=ui("uni","u");
+  return `
+<div class="chap"><span class="no">（五）</span><h2>獨特性與真實性</h2><p>約一半的高中師生認為，看不出個人獨特性是作品的一大問題。獨特不代表要做很厲害的題目，而是把重點放回自己身上。</p><span class="src">手冊 p.46–59</span></div>
+<div class="seg"><button class="${s==="u"?"on":""}" data-uni="u">🌟 如何展現獨特性</button><button class="${s==="t"?"on":""}" data-uni="t">🔒 如何呈現真實性</button></div>
+${s==="u"?`
+<div class="grid g3" style="margin-top:12px">
+  <div class="card"><span class="pill">做法 1</span><h4 style="margin-top:6px">自己的興趣或在地關懷</h4><p>別只寫「我對某某很有興趣」，要說明這個主題對你的意義；也可以從時事或身邊生活出發，甚至提出解決方案。</p>${exBtns(["uni1","uni2"])}</div>
+  <div class="card"><span class="pill">做法 2</span><h4 style="margin-top:6px">具體陳述自己的想法</h4><p>不是把資料或學習單堆起來。可以寫：對自己產生的改變、不同於他人的觀點、正反兩面的多面向思考。</p>${exBtns(["uni3","uni4"])}</div>
+  <div class="card"><span class="pill">做法 3</span><h4 style="margin-top:6px">把延伸學習放進作品</h4><p>老師要求之外多做了什麼：延伸閱讀、參加講座、自己發想不同變項再實驗。</p>${exBtns(["uni5","uni6"])}</div>
+</div>
+<div class="tip"><b>老師給模板會不會讓作品都一樣？</b>教授也擔心同校同班作品太像。模板可以用，但要在其中放進「你自己」：你的動機、你的想法、你的延伸。</div>`:`
+<div class="grid g3" style="margin-top:12px">
+  <div class="card"><span class="pill">做法 1</span><h4 style="margin-top:6px">區分老師的指引與自己的操作</h4><p>交代課程背景：老師給了哪些題目或架構，你又自己縮小、延伸了什麼。</p>${exBtns(["tru1","tru2"])}</div>
+  <div class="card"><span class="pill">做法 2</span><h4 style="margin-top:6px">區分自己與同學的差別</h4><p>小組報告不要只上傳簡報檔：放上分工表，醒目標出自己的工作，並寫個人心得。</p>${exBtns(["tru3"])}</div>
+  <div class="card"><span class="pill">做法 3</span><h4 style="margin-top:6px">附上資料來源</h4><p>標清楚哪些是引用、哪些是自己的想法，避免抄襲疑慮，也讓教授知道你的貢獻在哪。</p></div>
+</div>`}`;}
+
+const TYPES={
+ ws:{n:"學習單",ico:"📝",d:"老師出題、學生填答，引導性強。分為重點型（有標準答案）、延伸型（開放式）、混合型。",
+   miss:["只放學習單，看不到回答的過程","缺課程名稱與脈絡說明","重點型學習單沒有心得反思","多份學習單合併卻零散"],
+   fix:["補充回答時用了哪些資源、找了什麼資料、跟誰討論","用 1–2 頁補上課程規劃與想凸顯的能力","掃描後另外加一段心得；字跡潦草就重新謄打","挑有興趣的單元、取一個總標題、在旁邊加說明欄、最後寫綜整心得"],
+   ex:["ws1","ws2","ws3","ws4","ws5","ws6"]},
+ act:{n:"課堂活動成果",ico:"🎤",d:"老師規劃主題、學生完成的任務：課堂筆記、心得評論、活動與練習作業（家族史、程式練習、口頭報告）、生涯探索作業等。",
+   miss:["筆記只有內容，看不出整理邏輯","心得評論只寫「閱讀心得」沒有課程脈絡","直接上傳口頭報告的簡報","生涯探索作業缺標題、摘要和反思"],
+   fix:["開頭說明單元與整理方法，旁邊加註記；手寫要清晰","標題放主題，開頭交代和課程的關聯，內文先概述書或電影","簡報整理後加摘要、脈絡、補充說明與個人反思","標題寫「課程名稱＋副標題」，反思寫出對生涯規劃的具體幫助"],
+   ex:["act1","act2","act4","act5","act6","act7","act8","act9","act10"]},
+ lab:{n:"實驗紀錄",ico:"🧪",d:"複製實驗或探究式實驗（例如：怎麼讓陀螺轉更久）的紀錄。",
+   miss:["只有數據，沒有推論與結論","複製實驗看不出個人獨特性","多個實驗放在一起看不出關聯"],
+   fix:["結論附完整數據表與推論說明","寫遇到的困難、預期外的發現、實驗怎麼幫你理解抽象概念","開頭摘要說明想呈現的重點與對應原理；挑關聯最強的幾個實驗"],
+   ex:["lab1","lab2"]},
+ make:{n:"實作作品",ico:"🎬",d:"影音、網站、美術、文學創作、機器人與程式設計等。111 學年度有 44% 系組參採實作作品。",
+   miss:["只放作品本身（影片、網址、圖檔）","缺課程簡介、製作動機、創作理念","只有一個連結，教授不一定會點"],
+   fix:["上傳文件中說明課程、動機、過程與心得","創作類寫出創作理念；工具能力的提升也寫進收穫","影片說明想讓教授看哪一段，網站附截圖與說明"],
+   ex:["mk1","mk2","mk3","mk4","mk5"]},
+ proj:{n:"專題報告（含小論文）",ico:"📚",d:"針對特定主題探究，學生自主性較高。分為查找資料類、探究報告、小論文。",
+   miss:["查找資料類缺課程背景、動機和心得","探究報告少說明和課程的關聯","小論文格式限制，看不到過程"],
+   fix:["開頭說明脈絡；心得針對資料帶給你的新想法","在摘要補課程簡介：學到哪些研究方法、怎麼應用","另做簡報說明問題與解決方法、收穫的能力，各版修改整理成附件；附上資料來源"],
+   ex:["pj1","pj2","pj3","pj4","pj5","pj6","pj7"]},
+ all:{n:"綜整式學習紀錄",ico:"🗂️",d:"把整學期多主題、多單元的作品包在同一份檔案，可能含多種作品類型。",
+   miss:["單元之間看不出關聯","內容很多但沒有目錄","每個單元各寫各的心得"],
+   fix:["摘要說明各單元都環繞哪個主題","開頭加目錄與頁碼","最後寫總心得，回應各單元所學並連結生活時事；不一定要放全部單元"],
+   ex:["all1","all2"]}
+};
+function pTypes(){
+  const k=ui("type","ws"), T=TYPES[k];
+  return `
+<div class="chap blue"><span class="no">（六）</span><h2>六大作品類型的呈現建議</h2><p>600 多份作品大致分成六類。每一類常缺的東西不同，選一類看「常缺什麼」和「怎麼補」。</p><span class="src">手冊 p.60–101</span></div>
+<div class="seg blue">${Object.entries(TYPES).map(([kk,v])=>`<button class="${kk===k?"on":""}" data-type="${kk}">${v.ico} ${v.n}</button>`).join("")}</div>
+<div class="panel blue-sec"><h4>${T.ico} ${T.n}</h4><p>${T.d}</p>
+  <div class="two"><div class="miss"><h5>⚠️ 常缺什麼</h5><ul>${T.miss.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="fix"><h5>✅ 怎麼補</h5><ul>${T.fix.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+  <h3 class="sec">看範例作品</h3>${exBtns(T.ex)}</div>`;}
+
+const QA=[
+ ["課堂筆記、課本註釋適合當課程學習成果嗎？","看內容的豐富度。同樣是筆記，有人只是抄寫，有人會整理、比較、加註記。如果要上傳，記得說明筆記整理的單元、方法，以及自己的學習收穫。",[]],
+ ["心得反思怎麼寫才不空泛？","避免只有「我覺得很棒、收穫良多」或一句「我學到了……」。要寫出經歷了哪些事、做了哪些努力，才有什麼收穫、哪方面的能力增長。",["qa1"]],
+ ["篇幅有限，過程和成果要怎麼分配？","過程與心得很重要，但還是要附上成果作為佐證，內容才有真實性。只放兩張小縮圖，教授無法判斷你有沒有做好。",["qa2"]],
+ ["反思心得可以放哪些內容？","大多數教授看重：學習收穫、遇到的困難與解方、對自己的具體影響和轉變。心得評論或探究類，可再加個人的分析見解、延伸學習或未來發展。剛開始可以用公版表格引導。",["qa3","qa4"]],
+ ["上傳時的百字簡介要寫什麼？","像是摘要的精簡版，但兩者都不要省略。先寫主題或課程單元，再寫你想讓教授知道的重點：探究發現、自己的想法、能力的增進。不要只寫「這是公民探究成果」。",[]],
+ ["課堂報告可以直接上傳嗎？","不行。課堂報告是給老師同學看的，課程學習成果是給教授看的。要補上專有名詞的解釋（例如 ORID、STAR）、課程與動機的說明；簡報與團體報告也不能直接上傳。",[]],
+ ["作品要幾頁？格式要注意什麼？","重質不重量，盡量 10 頁以內（含圖表、不含附件）；太長就加目錄與頁碼，原始作品當附件。注意字體、行距、顏色、對齊、圖表位置、標題層級，重點標註不要太多。",["qa7"]],
+ ["可以放影片、網站或 QR Code 嗎？","可以，但要融入正文：主動說明希望教授看到什麼、哪一段是亮點；團體影片要標出你出現的時間。QR Code 一定要搭配可點擊的網址，並用無痕視窗檢查連結權限。",["qa8","qa9"]]
+];
+function pQA(){return `
+<div class="chap blue"><span class="no">（七）</span><h2>課程學習成果常見 QA</h2><p>審議現場參與者最常問的問題，分成內容篇與格式篇。點問題展開。</p><span class="src">手冊 p.102–117</span></div>
+${QA.map((q,i)=>`<details class="qa" ${i===0?"open":""}><summary>${q[0]}</summary><div class="a"><p>${q[1]}</p>${q[2].length?exBtns(q[2]):""}</div></details>`).join("")}
+<div class="tip"><b>總結：</b>一份理想作品＝標題與姓名＋摘要＋作品說明＋正文＋心得反思；內容重新整理過，著重學習過程與素養能力，用具體事例說明，凸顯你自己的獨特性。</div>`;}
+
+const CHECKS=[
+ ["作品有標題、姓名，並寫出是哪一門課的成果","理想架構 1"],
+ ["開頭有 1–2 頁摘要，包含方法與內容概要","指引 3"],
+ ["說明了製作動機，以及作品和課程單元的關聯","指引 4"],
+ ["正文同時有「過程」與「成果」","理想架構 4"],
+ ["至少寫出一個具體的困難，以及我怎麼解決","學習過程"],
+ ["挑了 1–2 項素養能力，並用具體事例佐證","指引 1"],
+ ["寫出我自己的想法、延伸學習或主題對我的意義","指引 5"],
+ ["引用資料有標示來源；團體作品標出我的分工","指引 6"],
+ ["心得反思具體，不是只有「收穫良多」","QA"],
+ ["整理過、10 頁以內；專有名詞有解釋","指引 2"],
+ ["影片或網址可以點，已用無痕視窗檢查權限","QA"],
+ ["寫好 100 字以內的百字簡介","QA"]];
+function pCheck(){
+  const n=ST.checks.length, p=Math.round(n/CHECKS.length*100);
+  return `
+<div class="chap blue"><span class="no">（八）</span><h2>上傳前檢核＆勾選書審三步驟</h2><p>課程學習成果上傳前，逐項勾一次。勾選結果只存在這台裝置。</p><span class="src">手冊 p.118–121</span></div>
+<div class="grid" style="grid-template-columns:1fr 240px;align-items:start" id="ckwrap">
+  <div class="checks">${CHECKS.map((c,i)=>`<div class="ck ${ST.checks.includes(i)?"on":""}" data-ck="${i}"><span class="bx">${ST.checks.includes(i)?"✓":""}</span><span>${c[0]}<small>${c[1]}</small></span></div>`).join("")}</div>
+  <div class="card" style="text-align:center"><div class="ring" style="--p:${p}"><div>${p}%</div></div><p style="margin-top:10px;font-weight:700">${n} / ${CHECKS.length} 項完成</p>
+    <p class="note">${p===100?"🎉 可以上傳了！":"還差 "+(CHECKS.length-n)+" 項"}</p><button class="btn light" id="ckReset" style="margin-top:8px">重新勾選</button></div>
+</div>
+<h3 class="sec">高三申請時：勾選書審資料三步驟</h3>
+<div class="steps3">
+  <div class="card"><span class="pill">步驟 1</span><h4 style="margin-top:6px">瞭解目標校系重視什麼</h4><p>讀校系分則與「書面資料準備指引」，找出學系重視的特質與能力。</p></div>
+  <div class="card"><span class="pill">步驟 2</span><h4 style="margin-top:6px">依能力特質勾選檔案</h4><p>每個校系最多勾 3 件課程學習成果、10 件多元表現，挑最能展現該系重視能力的組合。</p></div>
+  <div class="card"><span class="pill">步驟 3</span><h4 style="margin-top:6px">在學習歷程自述中串起來</h4><p>用勾選的作品當例證，說明高中學習經驗和目標校系的關聯。</p></div>
+</div>
+<div class="tip"><b>不用為了「不夠完美」重做作品：</b>教授重視的是過程中的收穫與反思，不期待完美成品。能說明你和學系的適配、興趣與能力怎麼培養起來，就適合勾選。</div>
+${exBtns(["chk"])}`;}
+
+/* ================= 繪製與事件 ================= */
+function render(nav=true){
+  const y=window.scrollY;
+  $("#main").innerHTML=`<section class="page${nav?"":" still"}">${PAGES[cur].render()}</section>`;
+  $("#tabs").innerHTML=PAGES.map((p,i)=>`<button class="tab ${p.blue?"blue":""} ${i===cur?"on":""}" data-go="${i}">${p.tab}</button>`).join("");
+  $("#counter").textContent=`${cur+1} / ${PAGES.length}`;
+  $("#bar").style.width=((cur+1)/PAGES.length*100)+"%";
+  $("#prev").disabled=cur===0; $("#next").disabled=cur===PAGES.length-1;
+  if(nav){ try{ history.replaceState(null,"","#p"+cur); }catch(e){} try{ window.scrollTo(0,0); }catch(e){} const t=document.querySelector(".tab.on"); t&&t.scrollIntoView({inline:"center",block:"nearest"}); }
+  else { try{ window.scrollTo(0,y); }catch(e){} }
+  if(PAGES[cur].render===pSummary) updSum();
+}
+function go(i){ i=+i; if(i>=0&&i<PAGES.length){ cur=i; render(); } }
+function setUI(k,v){ ST.ui[k]=v; save(); render(false); }
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-go],[data-ex],[data-rule],[data-six],[data-blk],[data-place],[data-stage],[data-uni],[data-type],[data-ck]");
+  if(t){ const d=t.dataset;
+    if(d.go!==undefined) return go(d.go);
+    if(d.ex) return openEx(d.ex, t.closest(".exs"));
+    if(d.rule!==undefined){ const a=ui("rules",[]).slice(); const i=+d.rule; a.includes(i)?a.splice(a.indexOf(i),1):a.push(i); return setUI("rules",a); }
+    if(d.six!==undefined){ setUI("six",+d.six); if(innerWidth<900){ const g=document.querySelector(".gdetail"); g&&g.scrollIntoView({behavior:"smooth",block:"start"}); } return; }
+    if(d.blk!==undefined) return setUI("blk",+d.blk);
+    if(d.place) return setUI("place",d.place);
+    if(d.stage) return setUI("stage",d.stage);
+    if(d.uni) return setUI("uni",d.uni);
+    if(d.type) return setUI("type",d.type);
+    if(d.ck!==undefined){ const i=+d.ck; ST.checks.includes(i)?ST.checks.splice(ST.checks.indexOf(i),1):ST.checks.push(i); save(); return render(false); }
+  }
+  if(e.target.id==="ckReset"){ ST.checks=[]; save(); render(false); }
+  if(e.target.id==="copySum"){ const txt=$("#sumOut").innerText+"\n\n百字簡介："+($("#hundred").value||""); (navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toastBtn(e.target,"✓ 已複製")).catch(()=>toastBtn(e.target,"請手動選取複製")); }
+  if(e.target.id==="clearSum"){ ST.helper={}; save(); render(false); }
+});
+function toastBtn(b,m){ const o=b.textContent; b.textContent=m; setTimeout(()=>b.textContent=o,1500); }
+
+document.addEventListener("input",e=>{ const k=e.target.dataset.h; if(k){ ST.helper[k]=e.target.value; save(); updSum(); } });
+function updSum(){
+  const h=ST.helper, o=$("#sumOut"); if(!o) return;
+  const parts=[];
+  if(h.course) parts.push(`這份作品是「${h.course}」的課程學習成果。`);
+  if(h.why) parts.push(`我想做這個主題，是因為${h.why.replace(/[。.]$/,"")}。`);
+  if(h.how) parts.push(`在過程中，我${h.how.replace(/[。.]$/,"")}。`);
+  if(h.what) parts.push(`最後${h.what.replace(/[。.]$/,"")}。`);
+  if(h.gain) parts.push(`透過這次學習，我${h.gain.replace(/[。.]$/,"")}。`);
+  o.textContent=parts.length?parts.join(""):"在左邊填寫，這裡會自動組成一段摘要草稿。草稿只是起點，記得改成你自己的語氣。";
+  o.style.color=parts.length?"":"var(--muted)";
+  const n=($("#hundred").value||"").replace(/\s/g,"").length, c=$("#cnt"); c.textContent=n; c.classList.toggle("over",n>100);
+  const miss=[]; if(!h.how) miss.push("方法"); if(!h.what) miss.push("內容概要");
+  if(parts.length&&miss.length) o.textContent+=`\n\n⚠ 還缺：${miss.join("、")}（摘要必備）`;
+}
+
+/* 燈箱 */
+let lbList=[], lbIdx=0;
+function openEx(key, group){
+  lbList = group ? [...group.querySelectorAll("[data-ex]")].map(b=>b.dataset.ex) : [key];
+  lbIdx = Math.max(0, lbList.indexOf(key)); showEx(); $("#lb").classList.add("on"); document.body.style.overflow="hidden";
+}
+function showEx(){
+  const k=lbList[lbIdx], [pg,title]=EX[k], src=`ex/p${String(pg).padStart(3,"0")}.jpg`;
+  const img=$("#lbImg"); img.classList.remove("zoom"); img.src=src; img.alt=title;
+  $("#lbTitle").textContent=title; $("#lbOpen").href=src;
+  $("#lbCap").textContent=`手冊 p.${pg-1}｜${lbIdx+1} / ${lbList.length}｜點圖片可放大`;
+  $("#lbPrev").style.visibility=lbIdx>0?"visible":"hidden"; $("#lbNext").style.visibility=lbIdx<lbList.length-1?"visible":"hidden";
+  $("#lbBody").scrollTop=0;
+}
+function closeLb(){ $("#lb").classList.remove("on"); document.body.style.overflow=""; }
+$("#lbClose").onclick=closeLb;
+$("#lbPrev").onclick=()=>{ if(lbIdx>0){lbIdx--;showEx();} };
+$("#lbNext").onclick=()=>{ if(lbIdx<lbList.length-1){lbIdx++;showEx();} };
+$("#lbImg").onclick=e=>e.target.classList.toggle("zoom");
+$("#lb").addEventListener("click",e=>{ if(e.target.id==="lb"||e.target.id==="lbBody") closeLb(); });
+
+$("#prev").onclick=()=>go(cur-1); $("#next").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{
+  if(["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if($("#lb").classList.contains("on")){ if(e.key==="Escape") closeLb(); if(e.key==="ArrowRight") $("#lbNext").click(); if(e.key==="ArrowLeft") $("#lbPrev").click(); return; }
+  if(e.key==="ArrowRight") go(cur+1); if(e.key==="ArrowLeft") go(cur-1);
+});
+(function(){ let h=""; try{ h=location.hash; }catch(e){} const m=h.match(/^#p(\d+)/); if(m) cur=Math.min(+m[1],PAGES.length-1); render(); })();
+</script>
+</body>
+</html>
