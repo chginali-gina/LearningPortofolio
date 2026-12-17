@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教師後台｜自主學習第一週學生紀錄</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f2ea;--cream:#fdfaf2;--card:#e6e9da;--card2:#d3dac2;--sage:#5e6b4a;--dark:#4f5d3f;--brown:#4b3a2f;--ink:#3d3229;--muted:#6f6656;--line:#cdd3bd;--yellow:#fbe9b4;--accent:#e18d6f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;background:linear-gradient(160deg,#f6f4ec,#e9ece0);color:var(--ink);min-height:100vh}
+button,input,select{font-family:inherit;font-size:15px}
+button{cursor:pointer;border:none}
+header{background:var(--brown);color:#fff;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-family:"Noto Serif TC",serif;font-size:24px}
+header .sub{opacity:.8;font-size:14px}
+header .r{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--sage);color:#fff;font-weight:700;padding:8px 16px;border-radius:10px}
+.btn.y{background:var(--yellow);color:var(--brown)}
+.btn.l{background:var(--cream);color:var(--brown);border:1.5px solid var(--line)}
+main{max-width:1300px;margin:0 auto;padding:18px}
+.login{max-width:420px;margin:12vh auto;background:var(--cream);border:1.5px solid var(--line);border-radius:22px;padding:28px;text-align:center}
+.login h2{font-family:"Noto Serif TC",serif;color:var(--brown);margin-bottom:8px}
+.login input{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);margin:14px 0;font-size:16px}
+.err{color:#b0482c;font-weight:700;min-height:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.stat{background:var(--cream);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.stat .k{color:var(--muted);font-weight:700;font-size:14px}
+.stat .v{font-size:34px;font-weight:900;color:var(--dark)}
+.stat .v small{font-size:15px;color:var(--muted);font-weight:700}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.chart{background:var(--cream);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.chart h3{font-family:"Noto Serif TC",serif;color:var(--brown);font-size:18px;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:118px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bar .lb{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{background:#ece8dc;border-radius:6px;height:14px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--sage);border-radius:6px}
+.bar .n{font-weight:900;text-align:right}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools select,.tools input{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
+.tools .note{color:var(--muted);font-size:13px;margin-left:auto}
+.tbl{background:var(--cream);border:1.5px solid var(--line);border-radius:18px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
+th{background:var(--dark);color:#fff;text-align:left;padding:10px;position:sticky;top:0;cursor:pointer;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid #e7e1d2;vertical-align:top}
+tr.r:hover td{background:#f1efe4;cursor:pointer}
+.chip{display:inline-block;background:var(--card);border-radius:8px;padding:1px 8px;margin:1px 2px 1px 0;font-size:12px;font-weight:700}
+.yes{color:var(--dark);font-weight:900}.no{color:#b0482c;font-weight:700}
+.drawer{position:fixed;top:0;right:0;width:min(560px,100%);height:100%;background:var(--cream);box-shadow:-10px 0 30px rgba(0,0,0,.15);transform:translateX(100%);transition:.3s;z-index:20;overflow:auto;padding:22px}
+.drawer.on{transform:none}
+.drawer h2{font-family:"Noto Serif TC",serif;color:var(--brown);margin-bottom:4px}
+.drawer h4{margin:16px 0 6px;color:var(--sage)}
+.qa{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px}
+.qa .q{font-weight:700;font-size:14px;color:var(--muted)}
+.qa .a{margin-top:6px;white-space:pre-wrap}
+.x{position:absolute;right:16px;top:14px;background:none;font-size:24px}
+.demo{background:var(--yellow);color:var(--brown);padding:8px 14px;border-radius:12px;font-weight:700;margin-bottom:12px}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🧭 教師後台｜自主學習第一週</h1><div class="sub">學生在互動網頁送出的紀錄（資料來源：Google 試算表）</div></div>
+  <div class="r" id="hdrTools" style="display:none">
+    <span class="sub" id="lastLoad"></span>
+    <label class="sub"><input type="checkbox" id="auto"> 每 60 秒自動更新</label>
+    <button class="btn y" id="reload">↻ 重新整理</button>
+    <button class="btn l" id="csv">⬇ 匯出 CSV</button>
+    <button class="btn l" id="logout">登出</button>
+  </div>
+</header>
+
+<main id="app">
+  <div class="login" id="login">
+    <h2>🔒 教師登入</h2>
+    <p style="color:var(--muted);font-size:14px">輸入 Code.gs 裡設定的 TEACHER_KEY</p>
+    <input id="key" type="password" placeholder="教師密碼">
+    <button class="btn" id="enter" style="width:100%;padding:12px">進入後台</button>
+    <div class="err" id="err"></div>
+  </div>
+</main>
+
+<div class="drawer" id="drawer"><button class="x" id="closeD">✕</button><div id="dBody"></div></div>
+
+<script>
+/* 部署後貼上和學生頁相同的 Apps Script /exec 網址 */
+const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE";
+
+const CAT_ORDER = ["學科延伸／能力精進","專題研究／調查／實驗","實作作品／創作","興趣探索／學習技能／學群試探","社會行動"];
+const WHY_ORDER = ["學會「如何學習」","提早探索興趣與性向","累積學習歷程成果","讓教授看見你是怎麼學的"];
+const RES_ORDER = ["均一教育平台","可汗學院","臺大開放式課程（高中生專區）","ewant 育網（高中專區）"];
+
+let ROWS=[], view=[], sortKey="time", sortDir=-1, timer=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isDemo=()=>!SCRIPT_URL||SCRIPT_URL.startsWith("PASTE");
+
+async function load(key){
+  if(isDemo()) return demoRows();
+  const r=await fetch(SCRIPT_URL+"?key="+encodeURIComponent(key)+"&t="+Date.now());
+  const j=await r.json();
+  if(!j.ok) throw new Error(j.error==="unauthorized"?"密碼錯誤":j.error);
+  return j.rows;
+}
+async function enter(){
+  const key=$("#key")?.value||sessionStorage.getItem("sdlKey")||"";
+  $("#err")&&($("#err").textContent="讀取中…");
+  try{
+    ROWS=await load(key); sessionStorage.setItem("sdlKey",key);
+    $("#hdrTools").style.display="flex"; buildShell(); refresh();
+  }catch(e){ if($("#err")) $("#err").textContent="⚠ "+e.message; }
+}
+async function reload(){
+  try{ ROWS=await load(sessionStorage.getItem("sdlKey")||""); refresh(); }catch(e){ alert("讀取失敗："+e.message); }
+}
+
+function buildShell(){
+  $("#app").innerHTML=`
+  ${isDemo()?'<div class="demo">⚠ 示範模式：尚未設定 SCRIPT_URL，以下為假資料，方便先看版面。</div>':""}
+  <div class="stats" id="stats"></div>
+  <div class="charts" id="charts"></div>
+  <div class="tools">
+    <select id="fCls"><option value="">全部班級</option></select>
+    <select id="fCat"><option value="">全部類別</option>${CAT_ORDER.map(c=>`<option>${c}</option>`).join("")}</select>
+    <select id="fDone"><option value="">AI 表單：全部</option><option value="1">已完成</option><option value="0">未完成</option></select>
+    <input id="q" placeholder="🔍 搜尋姓名／主題／回答">
+    <span class="note">點欄位標題排序｜點一列看完整回答</span>
+  </div>
+  <div class="tbl"><table><thead><tr>
+    <th data-s="cls">班級</th><th data-s="seat">座號</th><th data-s="name">姓名</th>
+    <th>有興趣的類別</th><th>初步主題</th><th data-s="think">想一想</th><th data-s="final">定案核對</th><th data-s="done">AI 表單</th><th data-s="time">最後更新</th>
+  </tr></thead><tbody id="tb"></tbody></table></div>`;
+  ["fCls","fCat","fDone"].forEach(id=>$("#"+id).onchange=refresh);
+  $("#q").oninput=refresh;
+  document.querySelectorAll("th[data-s]").forEach(th=>th.onclick=()=>{ const k=th.dataset.s; sortDir = sortKey===k?-sortDir:1; sortKey=k; refresh(); });
+}
+
+function refresh(){
+  const classes=[...new Set(ROWS.map(r=>r.cls))].sort();
+  const sel=$("#fCls"), cv=sel.value;
+  sel.innerHTML='<option value="">全部班級</option>'+classes.map(c=>`<option ${c===cv?"selected":""}>${esc(c)}</option>`).join("");
+  const fc=$("#fCls").value, fcat=$("#fCat").value, fd=$("#fDone").value, q=$("#q").value.trim().toLowerCase();
+  view=ROWS.filter(r=>{
+    const d=r.raw||{};
+    if(fc&&r.cls!==fc) return false;
+    if(fcat&&!(d.cats||[]).includes(fcat)) return false;
+    if(fd&&(!!d.formDone)!==(fd==="1")) return false;
+    if(q){ const hay=[r.name,d.topic,(d.thinks||[]).map(t=>t.a).join(" ")].join(" ").toLowerCase(); if(!hay.includes(q)) return false; }
+    return true;
+  });
+  const val=r=>{const d=r.raw||{}; return {cls:r.cls,seat:+r.seat||0,name:r.name,think:(d.thinks||[]).length,final:(d.final||[]).length,done:d.formDone?1:0,time:r.time}[sortKey];};
+  view.sort((a,b)=>{const x=val(a),y=val(b); return (x>y?1:x<y?-1:0)*sortDir;});
+  stats(); charts(); table();
+  $("#lastLoad").textContent="更新於 "+new Date().toLocaleTimeString();
+}
+
+function stats(){
+  const n=view.length, done=view.filter(r=>r.raw?.formDone).length;
+  const topic=view.filter(r=>(r.raw?.topic||"").trim()).length;
+  const avgT=n?(view.reduce((s,r)=>s+(r.raw?.thinks||[]).length,0)/n).toFixed(1):0;
+  $("#stats").innerHTML=`
+   <div class="stat"><div class="k">已送出學生</div><div class="v">${n}<small> 人</small></div></div>
+   <div class="stat"><div class="k">已完成 AI 探索表單</div><div class="v">${done}<small> / ${n}</small></div></div>
+   <div class="stat"><div class="k">已寫初步主題</div><div class="v">${topic}<small> / ${n}</small></div></div>
+   <div class="stat"><div class="k">平均回答「想一想」</div><div class="v">${avgT}<small> 題</small></div></div>`;
+}
+function bars(title,order,getter){
+  const cnt={}; order.forEach(o=>cnt[o]=0);
+  view.forEach(r=>(getter(r.raw||{})||[]).forEach(v=>cnt[v]=(cnt[v]||0)+1));
+  const max=Math.max(1,...Object.values(cnt));
+  return `<div class="chart"><h3>${title}</h3>${Object.entries(cnt).map(([k,v])=>`
+    <div class="bar"><span class="lb" title="${esc(k)}">${esc(k)}</span><span class="tr"><i style="width:${v/max*100}%"></i></span><span class="n">${v}</span></div>`).join("")}</div>`;
+}
+function charts(){
+  $("#charts").innerHTML =
+    bars("有興趣的類別",CAT_ORDER,d=>d.cats)+
+    bars("最打動學生的價值",WHY_ORDER,d=>d.why)+
+    bars("可能使用的資源",RES_ORDER,d=>d.res);
+}
+function table(){
+  $("#tb").innerHTML = view.length? view.map((r,i)=>{const d=r.raw||{}; return `
+  <tr class="r" data-i="${i}">
+    <td>${esc(r.cls)}</td><td>${esc(r.seat)}</td><td><b>${esc(r.name)}</b></td>
+    <td>${(d.cats||[]).map(c=>`<span class="chip">${esc(c.split("／")[0])}</span>`).join("")||"—"}</td>
+    <td>${esc(d.topic)||'<span class="no">未填</span>'}</td>
+    <td>${(d.thinks||[]).length} 題</td>
+    <td>${(d.final||[]).length}/7</td>
+    <td>${d.formDone?'<span class="yes">✅</span>':'<span class="no">未完成</span>'}</td>
+    <td>${fmt(r.time)}${r.count>1?` <span class="chip">×${r.count}</span>`:""}</td>
+  </tr>`}).join("") : `<tr><td colspan="9" style="text-align:center;padding:30px;color:var(--muted)">還沒有符合條件的紀錄</td></tr>`;
+  document.querySelectorAll("tr.r").forEach(tr=>tr.onclick=()=>detail(view[+tr.dataset.i]));
+}
+function fmt(t){ const d=new Date(t); return isNaN(d)?esc(t):d.toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}); }
+
+function detail(r){
+  const d=r.raw||{};
+  const list=(a)=>a&&a.length?a.map(x=>`<span class="chip">${esc(x)}</span>`).join(""):"—";
+  $("#dBody").innerHTML=`
+   <h2>${esc(r.cls)} 班 ${esc(r.seat)} 號 ${esc(r.name)}</h2>
+   <div style="color:var(--muted);font-size:13px">最後更新 ${fmt(r.time)}｜送出 ${r.count||1} 次｜瀏覽 ${d.visited||0}/${d.totalPages||"?"} 頁</div>
+   <h4>📝 初步主題</h4><div class="qa"><div class="a">${esc(d.topic)||"（未填）"}</div></div>
+   <h4>💡 最打動我的價值</h4>${list(d.why)}
+   <h4>♥ 有興趣的類別</h4>${list(d.cats)}
+   <h4>⭐ 想做類似的例子</h4>${list(d.stars)}
+   <h4>📚 可能使用的資源</h4>${list(d.res)}
+   <h4>🧭 探索路線</h4>${esc(d.route)||"—"}
+   <h4>☑ 定案 7 欄已核對（${(d.final||[]).length}/7）</h4>${list(d.final)}
+   <h4>✅ 完成標準（${(d.done||[]).length}/4）</h4>${list(d.done)}
+   <h4>🤖 AI 探索表單</h4>${d.formDone?'<span class="yes">✅ 已送出</span>':'<span class="no">尚未送出</span>'}
+   <h4>💭 「想一想」回答（${(d.thinks||[]).length} 題）</h4>
+   ${(d.thinks||[]).map(t=>`<div class="qa"><div class="q">${esc(t.cat)}｜${esc(t.ex)}<br>Q：${esc(t.q)}</div><div class="a">${esc(t.a)}</div></div>`).join("")||"—"}`;
+  $("#drawer").classList.add("on");
+}
+$("#closeD").onclick=()=>$("#drawer").classList.remove("on");
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("#drawer").classList.remove("on"); });
+
+function csv(){
+  const head=["班級","座號","姓名","最後更新","送出次數","最打動的價值","有興趣類別","⭐例子","可能使用資源","探索路線","定案核對","AI表單","初步主題","想一想回答"];
+  const lines=[head].concat(view.map(r=>{const d=r.raw||{}; return [r.cls,r.seat,r.name,fmt(r.time),r.count,(d.why||[]).join("、"),(d.cats||[]).join("、"),(d.stars||[]).join("、"),(d.res||[]).join("、"),d.route||"",`${(d.final||[]).length}/7`,d.formDone?"是":"否",d.topic||"",(d.thinks||[]).map(t=>`【${t.ex}】${t.a}`).join(" / ")];}));
+  const text="﻿"+lines.map(l=>l.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));
+  a.download="自主學習第一週_學生紀錄_"+new Date().toISOString().slice(0,10)+".csv"; a.click();
+}
+
+function demoRows(){
+  const names=[["208","3","王小明"],["208","7","林怡君"],["208","15","陳柏宇"],["218","2","張家瑜"],["218","21","黃子軒"]];
+  return names.map((n,i)=>({cls:n[0],seat:n[1],name:n[2],time:new Date(Date.now()-i*3600e3).toISOString(),count:1+(i%2),raw:{
+    why:[WHY_ORDER[i%4]], cats:[CAT_ORDER[i%5],CAT_ORDER[(i+2)%5]], stars:["專題研究｜冰塊保冷實驗"],
+    res:[RES_ORDER[i%4]], route:i%2?"路線二：完全沒頭緒":"路線一：有一點想法", final:i<3?["興趣領域","自主學習主題","作品呈現形式"]:[],
+    formDone:i<3, topic:i<4?["用三種包法比較飲料杯保冰效果","用間隔複習法背 200 個學測單字","拍一支高中生日常短片","設計班級原創貼圖",""][i]:"",
+    visited:8+i, totalPages:14, thinks:[{cat:"專題研究／調查／實驗",ex:"冰塊保冷實驗",q:"為什麼要留一杯完全不包？",a:"當作對照組，才知道包起來到底有沒有差。"}]}}));
+}
+
+$("#enter").onclick=enter;
+$("#key").addEventListener("keydown",e=>{ if(e.key==="Enter") enter(); });
+$("#reload").onclick=reload;
+$("#csv").onclick=csv;
+$("#logout").onclick=()=>{ sessionStorage.removeItem("sdlKey"); location.reload(); };
+$("#auto").onchange=e=>{ clearInterval(timer); if(e.target.checked) timer=setInterval(reload,60000); };
+if(sessionStorage.getItem("sdlKey")||isDemo()){ if(isDemo()) enter(); else enter(); }
+</script>
+</body>
+</html>
